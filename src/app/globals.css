@@ -300,8 +300,7 @@
     backdrop-filter: blur(16px);
   }
 
-  .station-header-status,
-  .station-footer {
+  .station-header-status {
     display: flex;
     min-height: 30px;
     align-items: center;
@@ -1079,13 +1078,21 @@
   }
 
   .station-footer {
-    min-height: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    margin-top: 16px;
-    padding-inline: 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 0;
-    font-size: 9px;
+    gap: 8px 20px;
+    margin: clamp(28px, 5vw, 56px) 0 20px;
+    padding: 18px 4px;
+    border-top: 1px solid var(--station-panel-border);
+    color: var(--muted-foreground);
+    font: 500 12px/1.5 var(--font-plex, monospace);
+  }
+
+  .station-footer a {
+    color: var(--primary);
+    text-underline-offset: 4px;
   }
 
   .project-modal-scrim {
@@ -1408,13 +1415,6 @@
     .contact-email-panel {
       align-items: stretch;
       flex-direction: column;
-    }
-
-    .station-footer {
-      flex-wrap: wrap;
-      gap: 6px 12px;
-      padding-block: 10px;
-      font-size: 8px;
     }
 
     .writing-archive-page,

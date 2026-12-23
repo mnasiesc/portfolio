@@ -19,7 +19,7 @@ export default async function HomePage() {
   const availClass = getAvailabilityClass(portfolio.home.availability);
 
   return (
-    <div className="station-page">
+    <div id="top" className="station-page">
       <div className="station-shell">
         <section className="profile-console" aria-labelledby="profile-title">
           <div className="console-rail">
@@ -87,6 +87,10 @@ export default async function HomePage() {
           <CustomSectionGrid sections={portfolio.home.customSections} />
         )}
 
+        <footer className="station-footer">
+          <span>{portfolio.site.name} <span aria-hidden="true">/</span> {portfolio.home.heroTitle}</span>
+          <a href="#top">Back to top ↑</a>
+        </footer>
       </div>
     </div>
   );

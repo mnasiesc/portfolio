@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "site": {
     "name": "Mnasie",
-    "role": "Systems & Low-Level Engineer",
+    "role": "Backend Developer",
     "issueLabel": "Vol. 01 · Est. 2026",
     "title": "Mnasie — Systems Programmer",
     "titleTemplate": "%s | Mnasie",
-    "description": "Systems programming projects and technical writing by Mnasie.",
+    "description": "Mnasie’s portfolio of backend services, Linux tools, and low-level systems projects in Rust and C++.",
     "openGraph": {
       "type": "website",
       "locale": "en_US"
@@ -66,8 +66,8 @@
   "home": {
     "availability": "Open to Opportunities",
     "avatarImage": "signature-avatar",
-    "heroTitle": "Mnasie",
-    "heroDescription": "I build Linux developer tools, TCP services, and filesystems in C++ and Rust.",
+    "heroTitle": "Systems Programmer",
+    "heroDescription": "I build backend services and low-level tools for Linux in Rust and C++. My projects span TCP servers, filesystems, and developer tooling. I’m currently deepening my knowledge of distributed systems.",
     "actions": [
       {
         "label": "Selected work",
@@ -95,7 +95,7 @@
     "viewAllArticles": "VIEW ALL",
     "viewAllArticlesHref": "/writing",
     "contactHeading": "Contact",
-    "contactDescription": "Open to engineering roles, low-level systems projects, and technical collaboration.",
+    "contactDescription": "Open to backend and systems programming roles.",
     "contactFallbackEmail": "manassehsamuel642@gmail.com",
     "contactEmailLabel": "Email",
     "copyEmail": "COPY EMAIL",
