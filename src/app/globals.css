@@ -753,6 +753,39 @@
     background: var(--station-hover);
   }
 
+  .project-entry {
+    border: 1px solid var(--station-panel-border);
+    background: var(--station-surface);
+  }
+  .project-entry .project-instrument-body {
+    min-height: auto;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+  }
+  .project-group-title, .project-detail-link {
+    color: var(--station-text-secondary);
+    font: 500 12px/1.5 var(--font-mono);
+  }
+  .project-group-title { padding: 12px 15px 0; }
+  .project-detail-link { text-decoration: underline; text-underline-offset: 3px; }
+  .project-entry button + button { border-top: 1px solid var(--border); }
+  .project-entry .project-instrument { height: auto; }
+  .profile-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding: 16px clamp(16px, 3vw, 32px);
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 90px;
+    font: 500 14px/1.5 var(--font-sans);
+  }
+  .profile-links button { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .profile-links a, .writing-title-link { text-decoration: underline; text-underline-offset: 4px; }
+  .writing-title-link { display: block; padding: 10px 0; line-height: 1.45; }
+  .writing-title-link + .writing-title-link { border-top: 1px solid var(--border); }
+
   .project-code,
   .project-status,
   .project-tag,

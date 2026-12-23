@@ -197,7 +197,7 @@ const page = `<!doctype html>
       if(key==="data"&&path.includes("images"))return makeImageField(value,path);
       const row=document.createElement("div");row.className="field";
       const label=document.createElement("label");
-      label.textContent=key==="posterImageId"?"Video Preview Image (Poster)":key==="posterUrl"?"Video Preview URL (Poster)":labelize(key);
+      label.textContent=key==="group"&&path[0]==="projects"?"Display group (use the same name on adjacent projects)":key==="posterImageId"?"Video Preview Image (Poster)":key==="posterUrl"?"Video Preview URL (Poster)":labelize(key);
       row.append(label);
 
       // Availability dropdown (Home availability status)
@@ -676,6 +676,7 @@ const page = `<!doctype html>
             const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="Remove";remove.addEventListener("click",()=>{value.splice(index,1);render()});
             heading.append(up,down,remove);item.append(heading);
             if(entry&&typeof entry==="object"){
+              if(path.length===1&&path[0]==="projects"&&entry.group===undefined)item.append(makeField("group","",[...path,index,"group"]));
               for(const[childKey,childValue]of Object.entries(entry))item.append(makeField(childKey,childValue,[...path,index,childKey]));
               if(path[0]==="projects"&&!entry.proofOfWork){
                 const attachRow=document.createElement("div");attachRow.style.marginTop="10px";attachRow.style.paddingTop="8px";attachRow.style.borderTop="1px dashed var(--line)";
@@ -717,14 +718,14 @@ const page = `<!doctype html>
         title:"Header & Masthead",
         sections:[
           {id:"site",label:"Site Identity & SEO"},
-          {id:"navigation",label:"Navigation Links"},
-          {id:"socials",label:"Social Profiles"}
+          {id:"navigation",label:"Navigation Links"}
         ]
       },
       {
         title:"Main Panels",
         sections:[
           {id:"home",label:"Home Panel & Sections"},
+          {id:"socials",label:"Profile Links"},
           {id:"projects",label:"Engineering Projects"},
           {id:"articles",label:"Technical Articles"},
           {id:"writing",label:"Writing Settings"},
