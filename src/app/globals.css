@@ -15,7 +15,7 @@
 /* These become usable as utility classes: `bg-background`, `text-foreground` */
 /* `font-serif`, `font-mono`, etc.                                            */
 :root {
-  --font-display: "Barlow Condensed", sans-serif;
+  --font-display: "Poppins", sans-serif;
 }
 
 @theme inline {
@@ -595,7 +595,7 @@
   .profile-copy h1 {
     margin: 7px 0 0;
     color: var(--foreground);
-    font: 600 clamp(32px, 4vw, 48px)/1.08 var(--font-display, sans-serif);
+    font: 600 clamp(30px, 4vw, 44px)/1.08 var(--font-display, sans-serif);
     letter-spacing: 0;
   }
 
@@ -1363,7 +1363,7 @@
     }
 
     .profile-copy h1 {
-      font-size: 32px;
+      font-size: clamp(26px, 7vw, 32px);
     }
 
     .profile-description {
