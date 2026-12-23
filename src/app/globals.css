@@ -108,41 +108,41 @@
 
 /* DARK MODE — Phosphor workstation display                                    */
 .dark {
-  --background: #101a14;
+  --background: #101512;
   --foreground: #e0ead9;
-  --card: #18251b;
+  --card: #1a201d;
   --card-foreground: #e0ead9;
-  --popover: #18251b;
+  --popover: #1a201d;
   --popover-foreground: #e0ead9;
-  --primary: #8dff55;
-  --primary-foreground: #101a14;
+  --primary: #a1c3a5;
+  --primary-foreground: #101512;
   --secondary: #263a2a;
   --secondary-foreground: #e0ead9;
   --muted: #263a2a;
   --muted-foreground: #a3b5a0;
-  --accent: #efb95f;
-  --accent-foreground: #101a14;
-  --border: #405a43;
+  --accent: #bdc8ab;
+  --accent-foreground: #101512;
+  --border: #39443d;
   --input: #58735b;
-  --ring: #8dff55;
+  --ring: #a1c3a5;
   --station-shell: #111d15;
-  --station-panel: #18251b;
-  --station-inset: #101a14;
-  --station-surface: #101a14;
+  --station-panel: #1a201d;
+  --station-inset: #101512;
+  --station-surface: #101512;
   --station-text-secondary: #bdcbb8;
   --station-text-muted: #a3b5a0;
-  --station-panel-border: #405a43;
+  --station-panel-border: #39443d;
   --station-hover: #1d3020;
   --station-shadow: rgb(0 0 0 / 24%);
   --destructive: #e1796b;
-  --sidebar: #18251b;
+  --sidebar: #1a201d;
   --sidebar-foreground: #e0ead9;
-  --sidebar-primary: #8dff55;
-  --sidebar-primary-foreground: #101a14;
+  --sidebar-primary: #a1c3a5;
+  --sidebar-primary-foreground: #101512;
   --sidebar-accent: #263a2a;
   --sidebar-accent-foreground: #e0ead9;
-  --sidebar-border: #405a43;
-  --sidebar-ring: #8dff55;
+  --sidebar-border: #39443d;
+  --sidebar-ring: #a1c3a5;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════ */
@@ -214,34 +214,9 @@
     position: relative;
   }
 
-    /* ── Phosphor glass texture ── */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(32 42 39 / 3%) 3px 4px);
-  }
-
-  .dark body::before {
-    background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(167 201 141 / 3%) 3px 4px);
-  }
-
-  /* ── Faint engineering grid ── */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image: linear-gradient(rgb(32 42 39 / 3%) 1px, transparent 1px), linear-gradient(90deg, rgb(32 42 39 / 3%) 1px, transparent 1px);
-    background-size: 36px 36px;
-  }
-
-  .dark body::after {
-    background-image: linear-gradient(rgb(214 220 207 / 3%) 1px, transparent 1px), linear-gradient(90deg, rgb(214 220 207 / 3%) 1px, transparent 1px);
-    background-size: 36px 36px;
+    body {
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--primary) 23%, transparent) 1px, transparent 1px);
+    background-size: 20px 20px;
   }
 
   /* All content sits above the paper texture + grid */
@@ -567,8 +542,8 @@
   .dashboard-bay {
     overflow: hidden;
     border: 1px solid var(--border);
-    background: rgb(25 37 32 / 92%);
-    box-shadow: 0 12px 35px rgb(0 0 0 / 13%);
+    background: var(--station-panel);
+    box-shadow: none;
   }
 
   .console-rail {
@@ -579,7 +554,7 @@
     gap: 14px;
     padding: 0 16px;
     border-bottom: 1px solid var(--border);
-    background: rgb(38 51 45 / 72%);
+    background: var(--station-inset);
     color: var(--muted-foreground);
     font: 500 10px/1.3 var(--font-mono);
     letter-spacing: 0;
@@ -691,7 +666,7 @@
 
   .dashboard-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     align-items: start;
     gap: 16px;
     margin-top: 16px;
@@ -775,8 +750,7 @@
 
   .project-instrument:hover .project-instrument-body,
   .project-instrument:focus-visible .project-instrument-body {
-    border-color: var(--primary);
-    background: #15221c;
+    background: var(--station-hover);
   }
 
   .project-code,
@@ -808,47 +782,19 @@
     white-space: nowrap;
   }
 
-  /* Project Status Badges */
-  .project-status.status-featured {
-    border-color: #ca8a04;
-    color: #facc15;
-    background: rgba(234, 179, 8, 0.12);
+  .dark .project-status {
+    border-color: var(--border);
+    background: var(--station-panel);
+    color: var(--muted-foreground);
   }
 
-  .project-status.status-archived {
-    border-color: #92400e;
-    color: #d97706;
-    background: rgba(180, 83, 9, 0.12);
+  .dark :is(.station-status-light, .readout-indicator)[class*="avail-"] {
+    background: var(--primary);
+    box-shadow: none;
   }
 
-  .project-status.status-active {
-    border-color: #16a34a;
-    color: #4ade80;
-    background: rgba(34, 197, 94, 0.12);
-  }
-
-  .project-status.status-experimental {
-    border-color: #9333ea;
-    color: #c084fc;
-    background: rgba(168, 85, 247, 0.12);
-  }
-
-  .project-status.status-early {
-    border-color: #0284c7;
-    color: #38bdf8;
-    background: rgba(14, 165, 233, 0.12);
-  }
-
-  .project-status.status-concept {
-    border-color: #6366f1;
-    color: #a5b4fc;
-    background: rgba(99, 102, 241, 0.12);
-  }
-
-  .project-status.status-maintenance {
-    border-color: #ea580c;
-    color: #fb923c;
-    background: rgba(249, 115, 22, 0.12);
+  .dark :is(.station-status-text, .readout-value)[class*="avail-"] {
+    color: var(--primary);
   }
 
   .project-title {
@@ -1670,7 +1616,7 @@
   }
 
   :root:not(.dark) .terminal-station-window {
-    background: #18251b;
+    background: #1a201d;
     color: #e0ead9;
     box-shadow: none;
   }
