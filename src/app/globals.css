@@ -19,9 +19,9 @@
   /* These CSS variables are populated by next/font in layout.tsx.           */
   /* Tailwind reads them here and generates `font-sans`, `font-serif`,       */
   /* `font-mono` utility classes.                                             */
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-plex, monospace);
+  --font-serif: var(--font-plex, monospace);
+  --font-mono: var(--font-plex, monospace);
 
   /* ── Semantic Color Tokens ── */
   /* Tailwind v4 maps these to bg-*, text-*, border-* utility classes.      */
@@ -108,41 +108,41 @@
 
 /* DARK MODE — Phosphor workstation display                                    */
 .dark {
-  --background: #101512;
+  --background: #09140e;
   --foreground: #e0ead9;
-  --card: #1a201d;
+  --card: #13251b;
   --card-foreground: #e0ead9;
-  --popover: #1a201d;
+  --popover: #13251b;
   --popover-foreground: #e0ead9;
-  --primary: #a1c3a5;
-  --primary-foreground: #101512;
+  --primary: #99fa66;
+  --primary-foreground: #09140e;
   --secondary: #263a2a;
   --secondary-foreground: #e0ead9;
   --muted: #263a2a;
   --muted-foreground: #a3b5a0;
-  --accent: #bdc8ab;
-  --accent-foreground: #101512;
-  --border: #39443d;
+  --accent: #c0dc8c;
+  --accent-foreground: #09140e;
+  --border: #32503c;
   --input: #58735b;
-  --ring: #a1c3a5;
+  --ring: #99fa66;
   --station-shell: #111d15;
-  --station-panel: #1a201d;
-  --station-inset: #101512;
-  --station-surface: #101512;
+  --station-panel: #13251b;
+  --station-inset: #09140e;
+  --station-surface: #09140e;
   --station-text-secondary: #bdcbb8;
   --station-text-muted: #a3b5a0;
-  --station-panel-border: #39443d;
+  --station-panel-border: #32503c;
   --station-hover: #1d3020;
   --station-shadow: rgb(0 0 0 / 24%);
   --destructive: #e1796b;
-  --sidebar: #1a201d;
+  --sidebar: #13251b;
   --sidebar-foreground: #e0ead9;
-  --sidebar-primary: #a1c3a5;
-  --sidebar-primary-foreground: #101512;
+  --sidebar-primary: #99fa66;
+  --sidebar-primary-foreground: #09140e;
   --sidebar-accent: #263a2a;
   --sidebar-accent-foreground: #e0ead9;
-  --sidebar-border: #39443d;
-  --sidebar-ring: #a1c3a5;
+  --sidebar-border: #32503c;
+  --sidebar-ring: #99fa66;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════ */
@@ -215,8 +215,8 @@
   }
 
     body {
-    background-image: radial-gradient(circle, color-mix(in srgb, var(--primary) 23%, transparent) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--primary) 44%, transparent) 1.3px, transparent 1.7px);
+    background-size: 32px 32px;
   }
 
   /* All content sits above the paper texture + grid */
@@ -309,7 +309,7 @@
     padding: 0 max(20px, calc((100vw - 1180px) / 2));
     border-bottom: 1px solid var(--border);
     color: var(--muted-foreground);
-    font: 500 10px/1.3 var(--font-mono);
+    font: 500 10px/1.3 var(--font-plex, monospace);
     letter-spacing: 0;
     text-transform: uppercase;
   }
@@ -410,12 +410,12 @@
 
   .station-brand-name {
     color: var(--primary);
-    font: 600 20px/1 var(--font-mono);
+    font: 600 20px/1 var(--font-plex, monospace);
   }
 
   .station-brand-role {
     color: var(--muted-foreground);
-    font: 400 9px/1.4 var(--font-mono);
+    font: 400 9px/1.4 var(--font-plex, monospace);
     letter-spacing: 0;
     text-transform: uppercase;
   }
@@ -444,7 +444,7 @@
     padding: 0 12px;
     border: 1px solid transparent;
     color: var(--muted-foreground);
-    font: 500 11px/1 var(--font-mono);
+    font: 500 11px/1 var(--font-plex, monospace);
     text-decoration: none;
     text-transform: uppercase;
     transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
@@ -494,7 +494,7 @@
     border-radius: 2px;
     background: var(--card);
     color: var(--muted-foreground);
-    font: 600 11px/1 var(--font-mono);
+    font: 600 11px/1 var(--font-plex, monospace);
     text-decoration: none;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -556,7 +556,7 @@
     border-bottom: 1px solid var(--border);
     background: var(--station-inset);
     color: var(--muted-foreground);
-    font: 500 10px/1.3 var(--font-mono);
+    font: 500 10px/1.3 var(--font-plex, monospace);
     letter-spacing: 0;
   }
 
@@ -585,14 +585,14 @@
   .readout-label {
     margin: 0;
     color: var(--primary);
-    font: 500 10px/1.5 var(--font-mono);
+    font: 500 10px/1.5 var(--font-plex, monospace);
     text-transform: uppercase;
   }
 
   .profile-copy h1 {
     margin: 7px 0 0;
     color: var(--foreground);
-    font: 600 clamp(28px, 4vw, 44px)/1.08 var(--font-sans);
+    font: 600 clamp(28px, 4vw, 44px)/1.08 var(--font-plex, monospace);
     letter-spacing: 0;
   }
 
@@ -600,7 +600,7 @@
     max-width: 660px;
     margin: 12px 0 0;
     color: #b5c0b7;
-    font: 400 14px/1.7 var(--font-sans);
+    font: 400 14px/1.7 var(--font-plex, monospace);
   }
 
   .profile-actions {
@@ -621,7 +621,7 @@
     background: transparent;
     color: var(--foreground);
     cursor: pointer;
-    font: 500 11px/1 var(--font-mono);
+    font: 500 11px/1 var(--font-plex, monospace);
     text-decoration: none;
     text-transform: uppercase;
     transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
@@ -661,7 +661,7 @@
 
   .readout-value {
     color: var(--primary);
-    font: 500 11px/1.4 var(--font-mono);
+    font: 500 11px/1.4 var(--font-plex, monospace);
   }
 
   .dashboard-grid {
@@ -691,14 +691,14 @@
   .work-section-heading h2 {
     margin: 0;
     color: var(--foreground);
-    font: 500 16px/1.3 var(--font-mono);
+    font: 500 16px/1.3 var(--font-plex, monospace);
     letter-spacing: 0;
   }
 
   .panel-count,
   .panel-action {
     color: var(--muted-foreground);
-    font: 500 10px/1.4 var(--font-mono);
+    font: 500 10px/1.4 var(--font-plex, monospace);
     text-decoration: none;
     text-transform: uppercase;
   }
@@ -765,7 +765,7 @@
   }
   .project-group-title, .project-detail-link {
     color: var(--station-text-secondary);
-    font: 500 12px/1.5 var(--font-mono);
+    font: 500 12px/1.5 var(--font-plex, monospace);
   }
   .project-group-title { padding: 12px 15px 0; }
   .project-detail-link { text-decoration: underline; text-underline-offset: 3px; }
@@ -779,7 +779,7 @@
     padding: 16px clamp(16px, 3vw, 32px);
     border-top: 1px solid var(--border);
     scroll-margin-top: 90px;
-    font: 500 14px/1.5 var(--font-sans);
+    font: 500 14px/1.5 var(--font-plex, monospace);
   }
   .profile-links button { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
   .profile-links a, .writing-title-link { text-decoration: underline; text-underline-offset: 4px; }
@@ -793,7 +793,7 @@
   .article-tag,
   .article-read-label,
   .article-metadata {
-    font-family: var(--font-mono);
+    font-family: var(--font-plex, monospace);
     letter-spacing: 0;
   }
 
@@ -830,10 +830,16 @@
     color: var(--primary);
   }
 
+  .dark .profile-copy h1,
+  .dark .project-title,
+  .dark .profile-links a {
+    color: var(--primary);
+  }
+
   .project-title {
     margin: 0;
     color: var(--foreground);
-    font: 500 17px/1.35 var(--font-sans);
+    font: 500 17px/1.35 var(--font-plex, monospace);
   }
 
   .project-description {
@@ -841,7 +847,7 @@
     overflow: hidden;
     margin: 0;
     color: #aab6ad;
-    font: 400 12px/1.6 var(--font-sans);
+    font: 400 12px/1.6 var(--font-plex, monospace);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
   }
@@ -866,7 +872,7 @@
     padding-top: 9px;
     border-top: 1px solid #34443b;
     color: var(--primary);
-    font: 500 10px/1.3 var(--font-mono);
+    font: 500 10px/1.3 var(--font-plex, monospace);
     text-transform: uppercase;
   }
 
@@ -905,7 +911,7 @@
 
   .article-title {
     margin: 0;
-    font: 500 15px/1.4 var(--font-sans);
+    font: 500 15px/1.4 var(--font-plex, monospace);
   }
 
   .article-title a {
@@ -922,7 +928,7 @@
     overflow: hidden;
     margin: 7px 0 0;
     color: #aab6ad;
-    font: 400 11px/1.55 var(--font-sans);
+    font: 400 11px/1.55 var(--font-plex, monospace);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
@@ -978,7 +984,7 @@
     max-width: 600px;
     margin: 0 0 12px;
     color: #aab6ad;
-    font: 400 13px/1.6 var(--font-sans);
+    font: 400 13px/1.6 var(--font-plex, monospace);
   }
 
   .contact-email-panel {
@@ -1011,14 +1017,14 @@
   .contact-label {
     margin-bottom: 6px;
     color: var(--muted-foreground);
-    font: 500 9px/1.3 var(--font-mono);
+    font: 500 9px/1.3 var(--font-plex, monospace);
     text-transform: uppercase;
   }
 
   .contact-email {
     overflow-wrap: anywhere;
     color: var(--foreground);
-    font: 500 12px/1.5 var(--font-mono);
+    font: 500 12px/1.5 var(--font-plex, monospace);
   }
 
   .copy-button {
@@ -1062,13 +1068,13 @@
   }
 
   .contact-link-name {
-    font: 500 11px/1.3 var(--font-mono);
+    font: 500 11px/1.3 var(--font-plex, monospace);
   }
 
   .contact-link-handle {
     overflow: hidden;
     color: var(--muted-foreground);
-    font: 400 9px/1.3 var(--font-mono);
+    font: 400 9px/1.3 var(--font-plex, monospace);
     text-overflow: ellipsis;
   }
 
@@ -1103,14 +1109,14 @@
   .project-modal-kicker {
     margin: 0 0 5px;
     color: var(--primary);
-    font: 500 9px/1.4 var(--font-mono);
+    font: 500 9px/1.4 var(--font-plex, monospace);
     text-transform: uppercase;
   }
 
   .project-modal-title {
     margin: 0;
     color: var(--foreground);
-    font: 500 18px/1.35 var(--font-sans);
+    font: 500 18px/1.35 var(--font-plex, monospace);
   }
 
   .project-modal-close {
@@ -1123,7 +1129,7 @@
     background: transparent;
     color: var(--foreground);
     cursor: pointer;
-    font: 400 18px/1 var(--font-mono);
+    font: 400 18px/1 var(--font-plex, monospace);
   }
 
   .project-modal-content {
@@ -1140,7 +1146,7 @@
     border: 1px solid var(--border);
     background: #192520;
     color: var(--primary);
-    font: 500 12px/1.4 var(--font-mono);
+    font: 500 12px/1.4 var(--font-plex, monospace);
   }
 
   .project-modal-actions {
@@ -1162,7 +1168,7 @@
   .article-reader-page > div:first-child a,
   .article-reader-page footer a {
     color: var(--primary);
-    font: 500 10px/1.5 var(--font-mono);
+    font: 500 10px/1.5 var(--font-plex, monospace);
     text-decoration: none;
     text-transform: uppercase;
   }
@@ -1177,20 +1183,20 @@
   .archive-eyebrow {
     margin-bottom: 8px;
     color: var(--accent);
-    font: 500 10px/1.4 var(--font-mono);
+    font: 500 10px/1.4 var(--font-plex, monospace);
   }
 
   .archive-title {
     margin: 0;
     color: var(--foreground);
-    font: 600 30px/1.2 var(--font-sans);
+    font: 600 30px/1.2 var(--font-plex, monospace);
   }
 
   .archive-intro {
     max-width: 720px;
     margin: 9px 0 0;
     color: #aab6ad;
-    font: 400 13px/1.65 var(--font-sans);
+    font: 400 13px/1.65 var(--font-plex, monospace);
   }
 
   .archive-article-grid {
@@ -1217,7 +1223,7 @@
   .article-reader-page header > div,
   .article-reader-page footer {
     color: var(--muted-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-plex, monospace);
   }
 
   .article-reader-page > header {
@@ -1226,12 +1232,12 @@
 
   .article-reader-page > header h1 {
     color: var(--foreground);
-    font: 600 32px/1.2 var(--font-sans);
+    font: 600 32px/1.2 var(--font-plex, monospace);
   }
 
   .article-reader-page > header p {
     color: #aab6ad;
-    font: 400 15px/1.7 var(--font-sans);
+    font: 400 15px/1.7 var(--font-plex, monospace);
   }
 
   .article-reader-page > header > div > span:first-child {
@@ -1240,13 +1246,13 @@
 
   .article-reader-page > div.prose {
     color: #c1cbc2;
-    font: 400 14px/1.8 var(--font-sans);
+    font: 400 14px/1.8 var(--font-plex, monospace);
   }
 
   .article-reader-page > div.prose h3,
   .article-reader-page > div.prose h4 {
     color: var(--primary);
-    font-family: var(--font-sans);
+    font-family: var(--font-plex, monospace);
   }
 
   .article-reader-page > div.prose pre {
@@ -1649,7 +1655,7 @@
   }
 
   :root:not(.dark) .terminal-station-window {
-    background: #1a201d;
+    background: #13251b;
     color: #e0ead9;
     box-shadow: none;
   }

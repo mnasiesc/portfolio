@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { HeaderVisibility } from "@/components/layout/HeaderVisibility";
 import { getImage, portfolio } from "@/lib/portfolio";
 import "./globals.css";
 
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-sans",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -55,10 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      // We inject the three CSS variable names as classes on <html>.
-      // This is how next/font works: it creates scoped CSS variable definitions
-      // that are only active when these class names are present on an ancestor.
-      className={`${plexSans.variable} ${plexMono.variable} h-full antialiased dark`}
+      className={`${plexMono.variable} font-mono h-full antialiased dark`}
     >
       <body
         className="min-h-full flex flex-col bg-background text-foreground"
