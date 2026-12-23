@@ -41,6 +41,9 @@ export default async function HomePage() {
             <div className="profile-copy">
               <p className="profile-kicker">{portfolio.site.role}</p>
               <h1 id="profile-title">{portfolio.home.heroTitle}</h1>
+              {"fullName" in portfolio.site && portfolio.site.fullName && (
+                <p className="profile-name">{portfolio.site.fullName}</p>
+              )}
               <p className="profile-description">{portfolio.home.heroDescription}</p>
               <div className="profile-actions">
                 {portfolio.home.actions.map((action, index) => (

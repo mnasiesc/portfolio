@@ -38,6 +38,7 @@
       "additionalProperties": false,
       "required": ["name", "role", "issueLabel", "title", "titleTemplate", "description", "openGraph", "icons"],
       "properties": {
+        "fullName": { "type": "string" },
         "name": { "type": "string", "minLength": 1 },
         "role": { "type": "string", "minLength": 1 },
         "issueLabel": { "type": "string", "minLength": 1 },

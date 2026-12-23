@@ -19,7 +19,7 @@
   /* These CSS variables are populated by next/font in layout.tsx.           */
   /* Tailwind reads them here and generates `font-sans`, `font-serif`,       */
   /* `font-mono` utility classes.                                             */
-  --font-sans: var(--font-display, sans-serif);
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-display, sans-serif);
   --font-mono: var(--font-plex, monospace);
 
@@ -591,15 +591,21 @@
   .profile-copy h1 {
     margin: 7px 0 0;
     color: var(--foreground);
-    font: 600 clamp(28px, 4vw, 44px)/1.08 var(--font-display, sans-serif);
+    font: 600 clamp(32px, 4vw, 48px)/1.08 var(--font-display, sans-serif);
     letter-spacing: 0;
+  }
+
+  .profile-name {
+    margin: 5px 0 0;
+    color: var(--foreground);
+    font: 500 16px/1.35 var(--font-sans);
   }
 
   .profile-description {
     max-width: 660px;
     margin: 12px 0 0;
     color: #b5c0b7;
-    font: 400 14px/1.7 var(--font-display, sans-serif);
+    font: 400 14px/1.7 var(--font-sans);
   }
 
   .profile-actions {
@@ -973,7 +979,7 @@
     max-width: 600px;
     margin: 0 0 12px;
     color: #aab6ad;
-    font: 400 13px/1.6 var(--font-display, sans-serif);
+    font: 400 13px/1.6 var(--font-sans);
   }
 
   .contact-email-panel {
@@ -1353,7 +1359,7 @@
     }
 
     .profile-copy h1 {
-      font-size: 26px;
+      font-size: 32px;
     }
 
     .profile-description {

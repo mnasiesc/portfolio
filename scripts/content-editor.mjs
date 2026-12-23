@@ -777,6 +777,10 @@ const page = `<!doctype html>
         documentData.home.customSections=[];
       }
 
+      if(currentSection==="site"&&documentData.site.fullName===undefined){
+        fieldset.append(makeField("fullName","",["site","fullName"]));
+      }
+
       const section=documentData[currentSection];
       if(Array.isArray(section))fieldset.append(makeField(currentSection,section,[currentSection]));
       else for(const[key,value]of Object.entries(section))fieldset.append(makeField(key,value,[currentSection,key]));

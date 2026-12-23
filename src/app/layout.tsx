@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { IBM_Plex_Mono, Oxanium, Space_Grotesk } from "next/font/google";
+import { Barlow_Condensed, IBM_Plex_Mono, Oxanium } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { HeaderVisibility } from "@/components/layout/HeaderVisibility";
 import { getImage, portfolio } from "@/lib/portfolio";
@@ -13,9 +13,10 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const barlowCondensed = Barlow_Condensed({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -60,7 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${plexMono.variable} ${spaceGrotesk.variable} ${oxanium.variable} font-sans h-full antialiased dark`}
+      className={`${plexMono.variable} ${barlowCondensed.variable} ${oxanium.variable} font-sans h-full antialiased dark`}
     >
       <body
         className="min-h-full flex flex-col bg-background text-foreground"
