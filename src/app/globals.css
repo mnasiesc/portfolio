@@ -14,6 +14,10 @@
 /* @theme is Tailwind v4's way of defining custom design tokens.              */
 /* These become usable as utility classes: `bg-background`, `text-foreground` */
 /* `font-serif`, `font-mono`, etc.                                            */
+:root {
+  --font-display: "Barlow Condensed", sans-serif;
+}
+
 @theme inline {
   /* ── Fonts ── */
   /* These CSS variables are populated by next/font in layout.tsx.           */
