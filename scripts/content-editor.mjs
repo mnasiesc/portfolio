@@ -725,7 +725,7 @@ const page = `<!doctype html>
         title:"Main Panels",
         sections:[
           {id:"home",label:"Home Panel & Sections"},
-          {id:"socials",label:"Profile Links"},
+          {id:"socials",label:"Contact Links"},
           {id:"projects",label:"Engineering Projects"},
           {id:"articles",label:"Technical Articles"},
           {id:"writing",label:"Writing Settings"},

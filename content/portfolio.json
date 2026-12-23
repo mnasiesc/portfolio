@@ -133,7 +133,7 @@
       "id": "lanbebbot",
       "title": "LanbebBot",
       "description": "A Telegram bot and Mini App for tracking reading progress and running shared reading challenges.",
-      "longDescription": "Lanbeb stores reading logs, daily page goals, and challenge progress. The TypeScript bot runs locally on SQLite and on Cloudflare Workers with D1. Readers can set reminders in their local time and choose which books to share.",
+      "longDescription": "LanbebBot is a Telegram bot and Mini App for tracking books and running group reading challenges. The TypeScript bot uses `grammY` for chat interactions, and the Mini App gives readers a dashboard for logs, streaks, and challenge progress.\n\nThe app handles two kinds of time rules. Personal reminders follow each reader’s configured local time, while shared challenges use East Africa Time so everyone in a group works against the same day boundary.\n\nKey architectural features:\n- Deployment and storage: The bot uses `SQLite` when run locally and `Cloudflare D1` when hosted on Workers, where Telegram sends updates through a webhook.\n- Challenge tracking: Invite links let readers join a challenge, set daily page goals, and see the group’s progress. Challenges can include an optional ETB penalty for missed days.\n- Sharing boundaries: Books are private by default. A challenge exposes only the books shared with that group, and personal reading notes stay private.\n- Backend verification: The repository includes a test suite and a D1 integration test mode for checking the hosted storage path locally.",
       "tags": [
         "TypeScript",
         "grammY",

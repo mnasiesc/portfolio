@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState } from "react";
-import { Copy, Check } from "lucide-react";
+import { Copy, Check, ExternalLink, Mail } from "lucide-react";
 import { SocialLink } from "@/types";
 
 interface ContactSectionProps {
@@ -36,12 +36,92 @@ export function ContactSection({ socials, labels }: ContactSectionProps) {
   };
 
   return (
-    <section id="contact" className="profile-links" aria-label={labels.contactHeading}>
-      {socials.map((social) => <a key={social.href} href={social.href}>{social.label}</a>)}
-      <button type="button" onClick={handleCopyEmail} aria-live="polite">
-        {copied ? <Check size={13} /> : <Copy size={13} />}
-        {copied ? labels.copiedEmail : labels.copyEmail}
-      </button>
+    <section id="contact" className="contact-panel-content">
+      {/* Section Header */}
+      <div className="work-section-heading contact-heading">
+        <h2>
+          {labels.contactHeading}
+        </h2>
+      </div>
+
+      <div className="contact-grid">
+        {/* Left Column: Direct Email Box */}
+        <div className="lg:col-span-7 space-y-4">
+          <p className="contact-description">
+            {labels.contactDescription}
+          </p>
+
+          {/* Email Copy Box */}
+          <div className="contact-email-panel">
+            <div className="flex items-center gap-3">
+              <div className="contact-icon">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="contact-label">
+                  {labels.contactEmailLabel}
+                </div>
+                <div className="contact-email">
+                  {emailAddress}
+                </div>
+              </div>
+            </div>
+
+            <button
+              onClick={handleCopyEmail}
+              type="button"
+              className="station-button station-button-primary copy-button"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
+                  {labels.copiedEmail}
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4" />
+                  {labels.copyEmail}
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Right Column: Social Links */}
+        <div className="contact-socials">
+          <div className="contact-label">
+            {labels.linksLabel}
+          </div>
+
+          <div className="contact-link-list">
+            {socials.map((social) => {
+              const isExternal = social.href.startsWith("http");
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  className="contact-link group"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="contact-link-name">
+                      {social.label}
+                    </span>
+                    {social.handle && (
+                      <span className="contact-link-handle">
+                        ({social.handle})
+                      </span>
+                    )}
+                  </div>
+
+                  <ExternalLink className="w-4 h-4 text-stone-600 dark:text-stone-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

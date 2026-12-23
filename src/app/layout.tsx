@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Oxanium, Space_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { HeaderVisibility } from "@/components/layout/HeaderVisibility";
 import { getImage, portfolio } from "@/lib/portfolio";
@@ -10,6 +10,18 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const oxanium = Oxanium({
+  variable: "--font-technical",
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -48,7 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${plexMono.variable} font-mono h-full antialiased dark`}
+      className={`${plexMono.variable} ${spaceGrotesk.variable} ${oxanium.variable} font-sans h-full antialiased dark`}
     >
       <body
         className="min-h-full flex flex-col bg-background text-foreground"

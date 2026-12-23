@@ -60,7 +60,6 @@ export default async function HomePage() {
               <span className={`readout-value ${availClass}`}>{portfolio.home.availability}</span>
             </aside>
           </div>
-          <ContactSection socials={socials} labels={portfolio.home} />
         </section>
 
         <div className="dashboard-grid">
@@ -86,6 +85,10 @@ export default async function HomePage() {
         {portfolio.home.customSections && portfolio.home.customSections.length > 0 && (
           <CustomSectionGrid sections={portfolio.home.customSections} />
         )}
+
+        <div className="dashboard-bay contact-bay">
+          <ContactSection socials={socials} labels={portfolio.home} />
+        </div>
 
         <footer className="station-footer">
           <span>{portfolio.site.name} <span aria-hidden="true">/</span> {portfolio.home.heroTitle}</span>

@@ -141,7 +141,7 @@ function ProjectDescription({ content }: { content: string }) {
   const blocks = content.split("\n\n");
 
   return (
-    <div className="space-y-4 text-foreground/90 leading-relaxed font-sans text-sm sm:text-base">
+    <div className="space-y-4 text-foreground/90 leading-relaxed text-sm sm:text-base">
       {blocks.map((block, idx) => {
         const trimmed = block.trim();
 
