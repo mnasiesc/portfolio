@@ -1438,6 +1438,10 @@
   }
 
   @media (max-width: 390px) {
+    .station-header-inner {
+      flex-wrap: wrap;
+    }
+
     .station-brand-role {
       max-width: 100px;
     }
