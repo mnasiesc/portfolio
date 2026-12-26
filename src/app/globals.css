@@ -15,7 +15,7 @@
 /* These become usable as utility classes: `bg-background`, `text-foreground` */
 /* `font-serif`, `font-mono`, etc.                                            */
 :root {
-  --font-display: "Poppins", sans-serif;
+  --font-display: "Chakra Petch", sans-serif;
 }
 
 @theme inline {
@@ -593,16 +593,11 @@
   }
 
   .profile-copy h1 {
+    text-wrap: balance;
     margin: 7px 0 0;
     color: var(--foreground);
     font: 600 clamp(30px, 4vw, 44px)/1.08 var(--font-display, sans-serif);
     letter-spacing: 0;
-  }
-
-  .profile-name {
-    margin: 5px 0 0;
-    color: var(--foreground);
-    font: 500 16px/1.35 var(--font-sans);
   }
 
   .profile-description {
@@ -700,7 +695,7 @@
   .work-section-heading h2 {
     margin: 0;
     color: var(--foreground);
-    font: 500 16px/1.3 var(--font-display, sans-serif);
+    font: 600 17px/1.3 var(--font-display, sans-serif);
     letter-spacing: 0;
   }
 
@@ -759,6 +754,7 @@
 
   .project-instrument:hover .project-instrument-body,
   .project-instrument:focus-visible .project-instrument-body {
+    box-shadow: inset 3px 0 var(--primary);
     background: var(--station-hover);
   }
 
@@ -836,7 +832,7 @@
   .project-title {
     margin: 0;
     color: var(--foreground);
-    font: 500 17px/1.35 var(--font-display, sans-serif);
+    font: 600 18px/1.35 var(--font-display, sans-serif);
   }
 
   .project-description {
@@ -850,6 +846,9 @@
   }
 
   .project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
@@ -959,122 +958,10 @@
     text-transform: uppercase;
   }
 
-  #contact { scroll-margin-top: 90px; }
+  :is(#projects, #writing, #certificates, #about, #contact) { scroll-margin-top: 112px; }
 
   .contact-bay {
     margin-top: 16px;
-  }
-
-  .contact-panel-content {
-    padding-bottom: 22px;
-  }
-
-  .contact-heading {
-    margin-bottom: 16px;
-  }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-    gap: 22px;
-  }
-
-  .contact-description {
-    max-width: 600px;
-    margin: 0 0 12px;
-    color: #aab6ad;
-    font: 400 13px/1.6 var(--font-sans);
-  }
-
-  .contact-email-panel {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px;
-    border: 1px solid var(--border);
-    background: #111b18;
-  }
-
-  .contact-email-panel > div:first-child {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: 11px;
-  }
-
-  .contact-icon {
-    display: grid;
-    width: 34px;
-    height: 34px;
-    flex: 0 0 auto;
-    place-items: center;
-    border: 1px solid var(--border);
-    color: var(--primary);
-  }
-
-  .contact-label {
-    margin-bottom: 6px;
-    color: var(--muted-foreground);
-    font: 500 9px/1.3 var(--font-plex, monospace);
-    text-transform: uppercase;
-  }
-
-  .contact-email {
-    overflow-wrap: anywhere;
-    color: var(--foreground);
-    font: 500 12px/1.5 var(--font-plex, monospace);
-  }
-
-  .copy-button {
-    flex: 0 0 auto;
-  }
-
-  .contact-socials {
-    min-width: 0;
-  }
-
-  .contact-link-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .contact-link {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 9px;
-    border: 1px solid var(--border);
-    background: #111b18;
-    color: var(--foreground);
-    text-decoration: none;
-  }
-
-  .contact-link:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-  }
-
-  .contact-link > div {
-    display: flex;
-    min-width: 0;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 5px;
-  }
-
-  .contact-link-name {
-    font: 500 11px/1.3 var(--font-plex, monospace);
-  }
-
-  .contact-link-handle {
-    overflow: hidden;
-    color: var(--muted-foreground);
-    font: 400 9px/1.3 var(--font-plex, monospace);
-    text-overflow: ellipsis;
   }
 
   .station-footer {
@@ -1362,13 +1249,15 @@
       width: 78px;
     }
 
+    .profile-copy { grid-column: 1 / -1; }
+
     .profile-copy h1 {
       font-size: clamp(26px, 7vw, 32px);
     }
 
     .profile-description {
       margin-top: 8px;
-      font-size: 12px;
+      font-size: 14px;
     }
 
     .profile-actions {
@@ -1377,14 +1266,19 @@
     }
 
     .station-button {
-      min-height: 35px;
-      padding-inline: 9px;
-      font-size: 9px;
+      min-height: 42px;
+      padding-inline: 12px;
+      font-size: 11px;
     }
 
     .profile-readout {
-      grid-column: 1 / -1;
-      margin-top: 2px;
+      grid-area: 1 / 2;
+      align-self: center;
+      display: grid;
+      gap: 4px 8px;
+      padding: 0;
+      border: 0;
+      background: transparent;
     }
 
     .dashboard-grid {
@@ -1408,16 +1302,6 @@
       min-height: 0;
     }
 
-    .contact-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 17px;
-    }
-
-    .contact-email-panel {
-      align-items: stretch;
-      flex-direction: column;
-    }
-
     .writing-archive-page,
     .article-reader-page {
       padding: 16px 12px 26px;
@@ -1437,40 +1321,18 @@
     }
   }
 
-  @media (max-width: 390px) {
+  @media (max-width: 500px) {
     .station-header-inner {
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 4px 10px;
+      padding-bottom: 2px;
     }
-
-    .station-brand-role {
-      max-width: 100px;
-    }
-
-    .station-nav-link {
-      padding-inline: 5px;
-      font-size: 8px;
-    }
-
-    .station-header-controls {
-      gap: 3px;
-    }
-
-    .console-rail {
-      padding-inline: 10px;
-      font-size: 8px;
-    }
-
-    .profile-console-body {
-      grid-template-columns: 1fr;
-    }
-
-    .profile-portrait {
-      width: 72px;
-    }
-
-    .profile-readout {
-      grid-column: auto;
-    }
+    .station-header-controls { display: contents; }
+    .station-header-controls nav { grid-area: 2 / 1 / 3 / -1; }
+    .station-nav-list { justify-content: space-between; }
+    .station-nav-link { min-height: 40px; font-size: 12px; padding-inline: 12px; }
+    .console-rail { padding-inline: 10px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1511,9 +1373,7 @@
   :root:not(.dark) .profile-portrait,
   :root:not(.dark) .profile-readout,
   :root:not(.dark) .project-instrument-body,
-  :root:not(.dark) .article-instrument,
-  :root:not(.dark) .contact-email-panel,
-  :root:not(.dark) .contact-link {
+  :root:not(.dark) .article-instrument {
     border-color: var(--station-panel-border);
     background: var(--station-surface);
   }
@@ -1527,7 +1387,6 @@
   :root:not(.dark) .profile-description,
   :root:not(.dark) .project-description,
   :root:not(.dark) .article-excerpt,
-  :root:not(.dark) .contact-description,
   :root:not(.dark) .project-modal-content,
   :root:not(.dark) .project-modal-content p {
     color: var(--station-text-secondary);
@@ -1542,8 +1401,7 @@
   :root:not(.dark) .project-tag,
   :root:not(.dark) .project-code,
   :root:not(.dark) .article-tag,
-  :root:not(.dark) .article-metadata,
-  :root:not(.dark) .contact-link-handle {
+  :root:not(.dark) .article-metadata {
     color: var(--station-text-muted);
   }
 
@@ -1683,4 +1541,128 @@
       scroll-behavior: auto !important;
     }
   }
+}
+.console-rail .station-social-link {
+  background: transparent;
+  border: 0;
+}
+
+.console-rail svg {
+  width: 17px;
+  height: 17px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 75%, transparent);
+  font: 500 12px/1.55 var(--font-plex, monospace);
+  overflow-wrap: anywhere;
+}
+
+#certificates { margin-top: 16px; }
+#certificates .work-section-heading { margin-bottom: 4px; }
+#certificates :is(summary, button, header, a),
+#contact :is(nav a, button, .contact-address) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+#certificates :is(summary, button), #contact button { cursor: pointer; }
+#certificates summary {
+  font: 600 16px/1.4 var(--font-display);
+  list-style: none;
+}
+#certificates summary::-webkit-details-marker { display: none; }
+#certificates details[open] summary svg { transform: rotate(90deg); }
+#certificates details button {
+  width: 100%;
+  text-align: left;
+  padding: 10px 6px;
+  border-top: 1px solid var(--border);
+  font: 500 13px/1.5 var(--font-plex);
+}
+#certificates svg, #contact svg { flex-shrink: 0; }
+#certificates details span, #contact nav svg:last-child {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font: 500 12px var(--font-plex);
+}
+#certificates summary svg, #certificates details button:hover span,
+#certificates :is(summary, button, a):hover, #contact :is(button, a):hover,
+#contact nav a:hover svg { color: var(--primary); }
+#certificates details button:hover, #contact nav a:hover { background: var(--station-hover); }
+
+body:has(#certificates dialog[open]) { overflow: hidden; }
+#certificates dialog {
+  margin: auto;
+  width: min(94vw, 920px, 110dvh);
+  max-height: 94dvh;
+  color: var(--foreground);
+  background: var(--station-panel);
+  border: 1px solid var(--border);
+}
+#certificates dialog::backdrop { background: rgb(0 6 5 / 82%); }
+#certificates header { justify-content: space-between; padding: 6px 12px 6px 18px; }
+#certificates h3 { font: 600 17px/1.3 var(--font-display); }
+#certificates dialog button, #contact button { width: 44px; justify-content: center; }
+#certificates img { width: 100%; height: auto; }
+#certificates dialog a { justify-content: center; font: 500 13px var(--font-plex); }
+
+#contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, .85fr);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(18px, 3vw, 36px);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--primary) 5%, transparent), transparent 55%);
+}
+#contact h2 { font: 600 clamp(24px, 3vw, 32px)/1.2 var(--font-display); }
+#contact p { color: var(--muted-foreground); margin: 8px 0 14px; font-size: 14px; }
+#contact .contact-address {
+  gap: 4px;
+  color: var(--primary);
+  font: 500 clamp(13px, 1.6vw, 18px)/1.5 var(--font-plex);
+}
+.contact-address a { overflow-wrap: anywhere; }
+.contact-address a:hover { text-decoration: underline; }
+#contact button { flex: none; }
+#contact [role=status] { display: block; font: 12px var(--font-plex); }
+#contact nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+#contact nav a {
+  padding: 0 6px;
+  border-bottom: 1px solid var(--border);
+  font: 500 14px var(--font-plex);
+}
+@media (max-width: 800px) {
+  #contact { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  #contact nav { grid-template-columns: 1fr; }
+}
+
+#about { grid-column: 1 / -1; }
+.about-content dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 24px;
+  font: 400 13px/1.6 var(--font-plex);
+}
+.about-content dt {
+  margin-bottom: 4px;
+  color: var(--primary);
+  font-weight: 600;
+}
+@media (max-width: 960px) {
+  .about-content dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .about-content dl { grid-template-columns: 1fr; gap: 12px; }
 }

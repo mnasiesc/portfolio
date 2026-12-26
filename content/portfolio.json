@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "site": {
     "name": "Mnasie",
-    "role": "Backend Developer",
+    "role": "Backend Engineer",
     "issueLabel": "Vol. 01 · Est. 2026",
-    "title": "Mnasie — Systems Programmer",
+    "title": "Mnasie — Backend Engineer",
     "titleTemplate": "%s | Mnasie",
-    "description": "Mnasie’s portfolio of backend services, Linux tools, and low-level systems projects in Rust and C++.",
+    "description": "Mnasie Samuel, a backend engineer building services in TypeScript and Go and exploring operating systems in Rust and C++.",
     "openGraph": {
       "type": "website",
       "locale": "en_US"
@@ -67,16 +67,16 @@
   "home": {
     "availability": "Open to Opportunities",
     "avatarImage": "signature-avatar",
-    "heroTitle": "Systems Programmer",
-    "heroDescription": "I build backend services and low-level tools for Linux in Rust and C++. My projects span TCP servers, filesystems, and developer tooling. I’m currently deepening my knowledge of distributed systems.",
+    "heroTitle": "Systems Programmer/ Backend Engineer",
+    "heroDescription": "I work on backend services in TypeScript and Go. I love low-level programming in Rust and C++ and exploring how the Linux kernel manages memory and schedules processes.",
     "actions": [
       {
         "label": "Selected work",
         "href": "#projects"
       },
       {
-        "label": "Writing",
-        "href": "#writing"
+        "label": "About Me",
+        "href": "#about"
       }
     ],
     "projectHeading": "Selected Work",
@@ -102,7 +102,23 @@
     "copyEmail": "COPY EMAIL",
     "copiedEmail": "COPIED!",
     "linksLabel": "Links",
-    "customSections": []
+    "customSections": [
+      {
+        "id": "about",
+        "title": "About Me",
+        "description": "",
+        "items": [
+          { "title": "Languages", "description": "TypeScript, Go, Rust, C++, JavaScript, SQL, Bash, HTML, CSS" },
+          { "title": "Backend", "description": "Telegram bots (grammY), webhooks, background jobs. Planning to learn Express and Gin." },
+          { "title": "Data", "description": "MySQL, PostgreSQL, SQLite, Cloudflare D1" },
+          { "title": "Systems", "description": "Linux, filesystems, memory management, kernel development" },
+          { "title": "Networking", "description": "TCP sockets, concurrent clients, Tokio" },
+          { "title": "Testing & deployment", "description": "Integration tests, Docker, GitHub Actions (CI/CD), Linux servers, Cloudflare Workers" },
+          { "title": "AWS fundamentals", "description": "EC2, S3, RDS, VPC" },
+          { "title": "Currently learning", "description": "NestJS, Go’s net/http package, distributed systems fundamentals" }
+        ]
+      }
+    ]
   },
   "projects": [
     {
@@ -112,6 +128,7 @@
       "longDescription": "FlowHook is a lightweight file watcher CLI written in C++17/20 that automates the developer build cycle using native Linux `inotify`.\n\nInstead of polling or relying on heavy runtime interpreters, it hooks directly into kernel filesystem events (`IN_MODIFY`, `IN_CREATE`, `IN_DELETE`) with an in-memory debounce window to eliminate duplicate event spikes.\n\nKey architectural features:\n- Contextual Branching: Triggers distinct command pipelines based on build exit status, using `on_success` for tests and `on_failure` for desktop alerts.\n- Config Persistence: Configurations are written to a durable project file, allowing `flowhook run` to restore execution state across system reboots.\n- Session Logging: Automatically appends build timestamps and terminal output to `<PROJECT>-flowhook.log` in the project root.\n- Language Agnostic: Works seamlessly across C++, Rust, Go, Python, and TypeScript projects.",
       "tags": [
         "C++17/20",
+        "Linux",
         "nlohmann/json",
         "inotify",
         "utest",

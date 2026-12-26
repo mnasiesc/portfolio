@@ -44,6 +44,9 @@ export function ProjectCard({ project, onSelect, labels }: ProjectCardProps) {
     >
       <article className="project-instrument-body">
 
+        <p className="project-tags">
+          {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+        </p>
         <h3 className="project-title">
           {project.title}
         </h3>

@@ -8,8 +8,10 @@
 
 import Image from "next/image";
 import { getAllArticles, getImage, portfolio, projects, socials } from "@/lib/portfolio";
+import { HeaderSocials } from "@/components/layout/HeaderSocials";
 import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { WritingsSection } from "@/components/writing/WritingsSection";
+import { Certificates } from "@/components/home/Certificates";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { CustomSectionGrid } from "@/components/home/CustomSectionGrid";
 import { getAvailabilityClass } from "@/lib/status";
@@ -24,7 +26,10 @@ export default async function HomePage() {
         <section className="profile-console" aria-labelledby="profile-title">
           <div className="console-rail">
             <span>PROFILE.SYS</span>
-            <span>USER: {portfolio.site.name.toUpperCase()}</span>
+            <HeaderSocials
+              socials={socials.filter(({ label }) => ["GitHub", "LinkedIn", "Email"].includes(label))}
+              ariaSuffix={portfolio.site.fullName}
+            />
           </div>
           <div className="profile-console-body">
             <div className="profile-portrait">
@@ -39,11 +44,8 @@ export default async function HomePage() {
               />
             </div>
             <div className="profile-copy">
-              <p className="profile-kicker">{portfolio.site.role}</p>
+              <p className="profile-kicker">{portfolio.site.fullName}</p>
               <h1 id="profile-title">{portfolio.home.heroTitle}</h1>
-              {"fullName" in portfolio.site && portfolio.site.fullName && (
-                <p className="profile-name">{portfolio.site.fullName}</p>
-              )}
               <p className="profile-description">{portfolio.home.heroDescription}</p>
               <div className="profile-actions">
                 {portfolio.home.actions.map((action, index) => (
@@ -84,6 +86,8 @@ export default async function HomePage() {
             <WritingsSection articles={articles} labels={{ ...portfolio.home, ...portfolio.writing }} />
           </section>
         </div>
+
+        <Certificates />
 
         {portfolio.home.customSections && portfolio.home.customSections.length > 0 && (
           <CustomSectionGrid sections={portfolio.home.customSections} />

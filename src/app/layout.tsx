@@ -4,9 +4,9 @@ import { IBM_Plex_Mono, Oxanium } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { HeaderVisibility } from "@/components/layout/HeaderVisibility";
 import { getImage, portfolio } from "@/lib/portfolio";
-import "@fontsource/poppins/latin-500.css";
-import "@fontsource/poppins/latin-600.css";
-import "@fontsource/poppins/latin-700.css";
+import "@fontsource/chakra-petch/latin-500.css";
+import "@fontsource/chakra-petch/latin-600.css";
+import "@fontsource/chakra-petch/latin-700.css";
 import "./globals.css";
 
 const plexMono = IBM_Plex_Mono({
