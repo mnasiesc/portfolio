@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "site": {
     "name": "Mnasie",
-    "role": "Systems & Low-Level Engineer",
+    "role": "Backend Engineer",
     "issueLabel": "Vol. 01 · Est. 2026",
-    "title": "Mnasie — Developer & Designer",
+    "title": "Mnasie — Backend Engineer",
     "titleTemplate": "%s | Mnasie",
-    "description": "Personal portfolio and technical blog by Mnasie. Building things on the web.",
+    "description": "Mnasie Samuel, a backend engineer building services in TypeScript and Go and exploring operating systems in Rust and C++.",
     "openGraph": {
       "type": "website",
       "locale": "en_US"
@@ -15,7 +15,8 @@
       "iconPng": "site-icon-png",
       "iconSvg": "site-icon-svg",
       "favicon": "site-favicon"
-    }
+    },
+    "fullName": "Mnasie Samuel"
   },
   "navigation": [
     {
@@ -33,14 +34,9 @@
   ],
   "socials": [
     {
-      "label": "X",
-      "href": "https://x.com/mnasies",
+      "label": "GitHub",
+      "href": "https://github.com/mnasies",
       "handle": "@mnasies"
-    },
-    {
-      "label": "LinkedIn",
-      "href": "https://www.linkedin.com/in/manasseh-samuel-848682324",
-      "handle": "manasseh-samuel"
     },
     {
       "label": "Email",
@@ -48,39 +44,44 @@
       "handle": "manassehsamuel642@gmail.com"
     },
     {
-      "label": "Telegram",
-      "href": "https://t.me/mnasies",
-      "handle": "@mnasies"
-    },
-    {
-      "label": "GitHub",
-      "href": "https://github.com/mnasies",
-      "handle": "@mnasies"
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/manasseh-samuel-848682324",
+      "handle": "manasseh-samuel"
     },
     {
       "label": "Blog",
       "href": "https://kernel-thoughts.hashnode.dev",
       "handle": "kernel-thoughts.hashnode.dev"
+    },
+    {
+      "label": "Telegram",
+      "href": "https://t.me/mnasies",
+      "handle": "@mnasies"
+    },
+    {
+      "label": "X",
+      "href": "https://x.com/mnasies",
+      "handle": "@mnasies"
     }
   ],
   "home": {
     "availability": "Open to Opportunities",
     "avatarImage": "signature-avatar",
-    "heroTitle": "Systems Programmer",
-    "heroDescription": "Interested in the kernel, backend systems, distributed infrastructure, developer tooling, and low-level languages. Building tools in C++ and Rust.",
+    "heroTitle": "Systems Programmer/ Backend Engineer",
+    "heroDescription": "I work on backend services in TypeScript and Go. I love low-level programming in Rust and C++ and exploring how the Linux kernel manages memory and schedules processes.",
     "actions": [
       {
-        "label": "VIEW WORK →",
+        "label": "Selected work",
         "href": "#projects"
       },
       {
-        "label": "CONTACT →",
-        "href": "#contact"
+        "label": "About Me",
+        "href": "#about"
       }
     ],
     "projectHeading": "Selected Work",
     "projectCountLabel": "Projects",
-    "projectMore": "More",
+    "projectMore": "Details",
     "projectCardAriaPrefix": "View details:",
     "projectStatuses": {
       "featured": "Featured",
@@ -91,26 +92,43 @@
       "concept": "Concept",
       "maintenance": "Maintenance"
     },
-    "writingHeading": "Writings & Technical Notes",
+    "writingHeading": "Writing",
     "viewAllArticles": "VIEW ALL",
     "viewAllArticlesHref": "/writing",
     "contactHeading": "Contact",
-    "contactDescription": "Open to engineering roles, low-level systems projects, and technical collaboration.",
+    "contactDescription": "Open to backend and systems programming roles.",
     "contactFallbackEmail": "manassehsamuel642@gmail.com",
     "contactEmailLabel": "Email",
     "copyEmail": "COPY EMAIL",
     "copiedEmail": "COPIED!",
     "linksLabel": "Links",
-    "customSections": []
+    "customSections": [
+      {
+        "id": "about",
+        "title": "About Me",
+        "description": "",
+        "items": [
+          { "title": "Languages", "description": "TypeScript, Go, Rust, C++, JavaScript, SQL, Bash, HTML, CSS" },
+          { "title": "Backend", "description": "Telegram bots (grammY), webhooks, background jobs. Planning to learn Express and Gin." },
+          { "title": "Data", "description": "MySQL, PostgreSQL, SQLite, Cloudflare D1" },
+          { "title": "Systems", "description": "Linux, filesystems, memory management, kernel development" },
+          { "title": "Networking", "description": "TCP sockets, concurrent clients, Tokio" },
+          { "title": "Testing & deployment", "description": "Integration tests, Docker, GitHub Actions (CI/CD), Linux servers, Cloudflare Workers" },
+          { "title": "AWS fundamentals", "description": "EC2, S3, RDS, VPC" },
+          { "title": "Currently learning", "description": "NestJS, Go’s net/http package, distributed systems fundamentals" }
+        ]
+      }
+    ]
   },
   "projects": [
     {
       "id": "flowhook",
       "title": "FlowHook",
-      "description": "A lightweight C++17/20 file watcher CLI built on Linux inotify. Features automated build execution, exit-code branching (on_success and on_failure), session logging, and reboot persistence.",
+      "description": "A C++ file watcher that uses Linux inotify to trigger builds and branch on their exit status.",
       "longDescription": "FlowHook is a lightweight file watcher CLI written in C++17/20 that automates the developer build cycle using native Linux `inotify`.\n\nInstead of polling or relying on heavy runtime interpreters, it hooks directly into kernel filesystem events (`IN_MODIFY`, `IN_CREATE`, `IN_DELETE`) with an in-memory debounce window to eliminate duplicate event spikes.\n\nKey architectural features:\n- Contextual Branching: Triggers distinct command pipelines based on build exit status, using `on_success` for tests and `on_failure` for desktop alerts.\n- Config Persistence: Configurations are written to a durable project file, allowing `flowhook run` to restore execution state across system reboots.\n- Session Logging: Automatically appends build timestamps and terminal output to `<PROJECT>-flowhook.log` in the project root.\n- Language Agnostic: Works seamlessly across C++, Rust, Go, Python, and TypeScript projects.",
       "tags": [
         "C++17/20",
+        "Linux",
         "nlohmann/json",
         "inotify",
         "utest",
@@ -130,9 +148,25 @@
       }
     },
     {
+      "id": "lanbebbot",
+      "title": "LanbebBot",
+      "description": "A Telegram bot and Mini App for tracking reading progress and running shared reading challenges.",
+      "longDescription": "LanbebBot is a Telegram bot and Mini App for tracking books and running group reading challenges. The TypeScript bot uses `grammY` for chat interactions, and the Mini App gives readers a dashboard for logs, streaks, and challenge progress.\n\nThe app handles two kinds of time rules. Personal reminders follow each reader’s configured local time, while shared challenges use East Africa Time so everyone in a group works against the same day boundary.\n\nKey architectural features:\n- Deployment and storage: The bot uses `SQLite` when run locally and `Cloudflare D1` when hosted on Workers, where Telegram sends updates through a webhook.\n- Challenge tracking: Invite links let readers join a challenge, set daily page goals, and see the group’s progress. Challenges can include an optional ETB penalty for missed days.\n- Sharing boundaries: Books are private by default. A challenge exposes only the books shared with that group, and personal reading notes stay private.\n- Backend verification: The repository includes a test suite and a D1 integration test mode for checking the hosted storage path locally.",
+      "tags": [
+        "TypeScript",
+        "grammY",
+        "SQLite",
+        "Cloudflare D1"
+      ],
+      "status": "active",
+      "year": "2026",
+      "repoUrl": "https://github.com/mnasies/LanbebBot",
+      "demoUrl": "https://t.me/LanbebBot"
+    },
+    {
       "id": "mycheatsheet",
       "title": "MyCheatSheet",
-      "description": "A language-agnostic syntax cheatsheet viewer, that lets you read your cheatsheets inside your terminal or broswer.",
+      "description": "A Rust terminal and browser reader for editable programming language cheatsheets.",
       "longDescription": "`mycheatsheet` is a cheatsheet viewer that lets you view your cheatsheets in the terminal or on a browser with no hardcoded languages. \nEach language is a folder of notes that are editable and expandable.\n\nFeatures:\n- A full 20-part curriculum for each of Go, Rust, C++ and JavaScript \n- Adding a language means adding notes and one entry in `notes/languages.toml` \n- A built-in validator (cargo run -- --notes notes --check) checks that notes follow the format. \n\n**Open to contributions**",
       "tags": [
         "ratatui",
@@ -158,7 +192,7 @@
     {
       "id": "alyson",
       "title": "Alyson",
-      "description": "Alyson is a terminal messaging app that runs over raw TCP. It also doubles as a testing tool: connect many clients from one screen and see what each sends and receives.",
+      "description": "A TCP messaging server and terminal workbench for testing concurrent clients.",
       "longDescription": "Alyson is a chat app for the terminal. You run a server, connect clients, and message each other directly or in rooms, all over raw TCP sockets with a custom protocol and no frameworks.\n\nIt also contains a workbench for testing a TCP server architecture. Instead of opening many terminals with netcat, one dashboard connects and controls as many clients as you want. A load-test tool floods a server with hundreds of clients and reports latency and other metrics in a interactive TUI dashboard.\n\nBuilt in Rust with tokio and ratatui.",
       "tags": [
         "Rust",
@@ -182,26 +216,28 @@
     {
       "id": "block-storage-engine",
       "title": "BlockStorageEngine (BSE)",
-      "description": "A UNIX-like block filesystem implemented from scratch in C++. Manages custom binary disks with a superblock, free-block bitmap, 128-byte inode tables, and data blocks.",
+      "description": "A C++ filesystem that stores files in 4,096-byte blocks with 128-byte inodes.",
       "longDescription": "BlockStorageEngine (BSE) is a custom low-level storage engine written in C++ that simulates a UNIX block-based filesystem inside a single portable `.fdb` binary file.\n\nIt serves as the underlying persistence layer for ForgeDB, packaging game assets, application state, and binary blobs into structured disk blocks without third-party databases.\n\nDisk layout implementation:\n- `SuperBlock`: Stored at offset zero with magic number `0x406EDB`, 4096-byte block sizing, and 5% reserved inode capacity.\n- Free-Block `Bitmap`: Tracks allocated and free blocks at bit-level granularity.\n- `Inode Table`: Fixed 128-byte inodes containing file metadata, 24 direct block pointers, and 1 indirect block pointer.\n- `Data Region`: Raw 4096-byte disk blocks allocated on demand for file content.",
       "tags": [
         "C++"
       ],
       "status": "experimental",
       "year": "2026",
-      "repoUrl": "https://github.com/mnasies/block_storage_engine"
+      "repoUrl": "https://github.com/mnasies/block_storage_engine",
+      "group": "Storage systems"
     },
     {
       "id": "virtual-disk",
       "title": "virtualDisk",
-      "description": "An in-memory filesystem in C++ featuring hierarchical directory traversal, smart pointer tree nodes, and zero-exception Result<T> error handling.",
+      "description": "An in-memory directory tree with path traversal and an interactive C++ shell.",
       "longDescription": "virtualDisk is an in-memory filesystem tree layer written in C++ that manages directories and files in RAM before persisting them to disk.\n\nIt acts as the working tree manager for ForgeDB, providing fast path traversal, directory navigation, and file manipulation.\n\nCore design details:\n- Cycle-Free Node Hierarchy: Implements `std::shared_ptr` for downward ownership and `std::weak_ptr` for parent references to eliminate circular memory leaks.\n- Zero-Exception Architecture: Uses a custom `Result<T>` template inspired by Rust to enforce compile-time error handling without runtime exception overhead.\n- Interactive Terminal Shell: Provides shell operations including `mkdir`, `touch`, `cd`, `ls`, and `rm` with realistic error codes.",
       "tags": [
         "C++"
       ],
       "status": "experimental",
       "year": "2026",
-      "repoUrl": "https://github.com/mnasies/virtualDisk"
+      "repoUrl": "https://github.com/mnasies/virtualDisk",
+      "group": "Storage systems"
     }
   ],
   "writing": {

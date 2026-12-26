@@ -53,7 +53,7 @@ function GitHubIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   );
 }
 
-function getIconForSocial(label: string) {
+export function getIconForSocial(label: string) {
   const lower = label.toLowerCase();
   if (lower === "x" || lower.includes("twitter")) return <XIcon />;
   if (lower.includes("linkedin")) return <LinkedInIcon />;

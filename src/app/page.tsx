@@ -8,8 +8,10 @@
 
 import Image from "next/image";
 import { getAllArticles, getImage, portfolio, projects, socials } from "@/lib/portfolio";
+import { HeaderSocials } from "@/components/layout/HeaderSocials";
 import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { WritingsSection } from "@/components/writing/WritingsSection";
+import { Certificates } from "@/components/home/Certificates";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { CustomSectionGrid } from "@/components/home/CustomSectionGrid";
 import { getAvailabilityClass } from "@/lib/status";
@@ -19,12 +21,15 @@ export default async function HomePage() {
   const availClass = getAvailabilityClass(portfolio.home.availability);
 
   return (
-    <div className="station-page">
+    <div id="top" className="station-page">
       <div className="station-shell">
         <section className="profile-console" aria-labelledby="profile-title">
           <div className="console-rail">
             <span>PROFILE.SYS</span>
-            <span>USER: {portfolio.site.name.toUpperCase()}</span>
+            <HeaderSocials
+              socials={socials.filter(({ label }) => ["GitHub", "LinkedIn", "Email"].includes(label))}
+              ariaSuffix={portfolio.site.fullName}
+            />
           </div>
           <div className="profile-console-body">
             <div className="profile-portrait">
@@ -39,7 +44,7 @@ export default async function HomePage() {
               />
             </div>
             <div className="profile-copy">
-              <p className="profile-kicker">{portfolio.site.role}</p>
+              <p className="profile-kicker">{portfolio.site.fullName}</p>
               <h1 id="profile-title">{portfolio.home.heroTitle}</h1>
               <p className="profile-description">{portfolio.home.heroDescription}</p>
               <div className="profile-actions">
@@ -82,17 +87,19 @@ export default async function HomePage() {
           </section>
         </div>
 
+        <Certificates />
+
         {portfolio.home.customSections && portfolio.home.customSections.length > 0 && (
           <CustomSectionGrid sections={portfolio.home.customSections} />
         )}
 
-        <section className="dashboard-bay contact-bay" aria-label={portfolio.home.contactHeading}>
+        <div className="dashboard-bay contact-bay">
           <ContactSection socials={socials} labels={portfolio.home} />
-        </section>
+        </div>
+
         <footer className="station-footer">
-          <span>{portfolio.site.name}</span>
-          <span>{portfolio.site.issueLabel}</span>
-          <span>LOCAL SYSTEM / PUBLIC PORTFOLIO</span>
+          <span>{portfolio.site.name} <span aria-hidden="true">/</span> {portfolio.home.heroTitle}</span>
+          <a href="#top">Back to top ↑</a>
         </footer>
       </div>
     </div>

@@ -18,20 +18,6 @@
 
 import type { Project } from "@/types";
 
-// ─── Status badge config ──────────────────────────────────────────────────────
-// Maps a project status to a human-readable label and Tailwind color classes.
-// Centralised here so changing a badge style is one line, not a grep.
-const STATUS_CONFIG: Record<Project["status"], string> = {
-  featured: "status-featured",
-  active: "status-active",
-  experimental: "status-experimental",
-  archived: "status-archived",
-  early: "status-early",
-  concept: "status-concept",
-  maintenance: "status-maintenance",
-};
-
-// ─── Props ────────────────────────────────────────────────────────────────────
 interface ProjectCardProps {
   project: Project;
   labels: {
@@ -46,7 +32,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, onSelect, labels }: ProjectCardProps) {
-  const statusClasses = STATUS_CONFIG[project.status];
+
 
   return (
     // Each card is a button so keyboard navigation works out of the box.
@@ -58,20 +44,9 @@ export function ProjectCard({ project, onSelect, labels }: ProjectCardProps) {
     >
       <article className="project-instrument-body">
 
-        {/* ── Card header: tags + status badge ── */}
-        <div className="flex items-center justify-between">
-          <span className="project-code">{project.tags.slice(0, 2).join(" / ")}</span>
-          <span
-            className={[
-              "project-status",
-              statusClasses,
-            ].join(" ")}
-          >
-            {labels.projectStatuses[project.status]}
-          </span>
-        </div>
-
-        {/* ── Project title: Newsreader serif ── */}
+        <p className="project-tags">
+          {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+        </p>
         <h3 className="project-title">
           {project.title}
         </h3>
@@ -81,24 +56,7 @@ export function ProjectCard({ project, onSelect, labels }: ProjectCardProps) {
           {project.description}
         </p>
 
-        {/* ── Tech tags ── */}
-        <div className="project-tags">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="project-tag"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* ── CTA footer ── */}
-        <div className="project-card-footer">
-          <span>{labels.projectMore}</span>
-          <span aria-hidden="true">↗</span>
-        </div>
-
+        <span className="project-detail-link">{labels.projectMore} ↗</span>
       </article>
     </button>
   );

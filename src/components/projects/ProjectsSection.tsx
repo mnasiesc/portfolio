@@ -57,8 +57,15 @@ export function ProjectsSection({ projects, images, labels }: ProjectsSectionPro
   // on every render. This is an optimization — not essential but good practice.
   const handleClose = useCallback(() => setSelectedProject(null), []);
 
-  const featuredProjects = projects.filter((p) => p.status === "featured");
-  const otherProjects = projects.filter((p) => p.status !== "featured");
+  const groups: Project[][] = [];
+  for (const project of projects) {
+    const previous = groups.at(-1);
+    if (project.group && previous?.[0].group === project.group) {
+      previous.push(project);
+    } else {
+      groups.push([project]);
+    }
+  }
 
   return (
     <section id="projects" className="work-panel-content">
@@ -69,36 +76,17 @@ export function ProjectsSection({ projects, images, labels }: ProjectsSectionPro
         <span className="panel-count">{projects.length.toString().padStart(2, "0")} {labels.projectCountLabel}</span>
       </div>
 
-      {/* ── Featured project(s) — full width ── */}
-      {featuredProjects.length > 0 && (
-        <div className="project-grid project-grid-featured">
-          {featuredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              labels={labels}
-              // Arrow function captures this specific project in scope.
-              // When the card calls onSelect(), it runs setSelectedProject(project)
-              // here in the parent, causing the modal to open with that project's data.
-              onSelect={() => setSelectedProject(project)}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* ── Other projects — 2-column grid ── */}
-      {otherProjects.length > 0 && (
-        <div className="project-grid project-grid-secondary">
-          {otherProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              labels={labels}
-              onSelect={() => setSelectedProject(project)}
-            />
-          ))}
-        </div>
-      )}
+      <div className="project-grid">
+        {groups.map((group) => (
+          <div key={group[0].id} className="project-entry">
+            {group[0].group && <h3 className="project-group-title">{group[0].group}</h3>}
+            {group.map((project) => (
+              <ProjectCard key={project.id} project={project} labels={labels}
+                onSelect={() => setSelectedProject(project)} />
+            ))}
+          </div>
+        ))}
+      </div>
 
       {/* ── Modal ── */}
       {/* ProjectModal reads selectedProject. When null, renders nothing. */}

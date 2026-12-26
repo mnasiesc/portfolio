@@ -9,7 +9,23 @@ export function CustomSectionGrid({ sections }: CustomSectionGridProps) {
 
   return (
     <div className="dashboard-grid">
-      {sections.map((section) => (
+      {sections.map((section) => section.id === "about" ? (
+        <section key={section.id} id="about" className="dashboard-bay work-panel-content" aria-labelledby="about-title">
+          <div className="work-section-heading">
+            <h2 id="about-title">{section.title}</h2>
+          </div>
+          <div className="about-content">
+            <dl>
+              {section.items.map((item) => (
+                <div key={item.title}>
+                  <dt>{item.title}</dt>
+                  <dd>{item.description}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      ) : (
         <section
           key={section.id || section.title}
           id={section.id}

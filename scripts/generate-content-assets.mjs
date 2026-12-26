@@ -23,3 +23,8 @@ for (const image of content.images) {
 }
 
 console.log(`Generated ${content.images.length} image assets from content/portfolio.json.`);
+for (const file of fs.readdirSync("content/certificates")) {
+  if (file.endsWith(".pdf")) {
+    fs.copyFileSync(path.join("content/certificates", file), path.join(outputDirectory, file));
+  }
+}

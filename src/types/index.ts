@@ -41,6 +41,7 @@ export interface Project {
   id: string;              // Unique slug used as React key
   title: string;           // Display name
   description: string;     // Short 1–2 sentence summary shown on the card
+  group?: string;
   longDescription: string; // Detailed write-up shown inside the modal
   tags: string[];          // Tech stack / language badges
   status: ProjectStatus;   // Featured, active, experimental, or archived

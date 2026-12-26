@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import { Article } from "@/types";
-import { ArticleCard } from "./ArticleCard";
+import { getArticleExternalUrl, portfolio } from "@/lib/portfolio";
 
 interface WritingsSectionProps {
   articles: Article[];
@@ -38,7 +38,7 @@ export function WritingsSection({ articles, labels }: WritingsSectionProps) {
       {/* Grid of Articles */}
       <div className="writing-list">
         {articles.map((article) => (
-          <ArticleCard key={article.slug} article={article} readLabel={labels.readOnHashnode} />
+          <a key={article.slug} className="writing-title-link" href={getArticleExternalUrl(article, portfolio.writing.readOnHashnodeHref)}>{article.title}</a>
         ))}
       </div>
     </section>
